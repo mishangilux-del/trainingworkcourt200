@@ -1,0 +1,46 @@
+﻿@page
+@model court200.Pages.EditCaseModel
+@{
+    ViewData["Title"] = "Редактировать дело";
+}
+
+<h1>Редактировать дело</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <!-- Скрытое поле для ID, чтобы база знала, какое дело обновлять -->
+            <input type="hidden" asp-for="CurrentCase.case_id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="CurrentCase.case_number" class="control-label">Номер дела</label>
+                <input asp-for="CurrentCase.case_number" class="form-control" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CurrentCase.filing_date" class="control-label">Дата поступления</label>
+                <input asp-for="CurrentCase.filing_date" class="form-control" type="date" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CurrentCase.jur_id" class="control-label">Код подсудности (ID)</label>
+                <input asp-for="CurrentCase.jur_id" class="form-control" type="number" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CurrentCase.district_id" class="control-label">Код участка (ID)</label>
+                <input asp-for="CurrentCase.district_id" class="form-control" type="number" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CurrentCase.status_id" class="control-label">Код статуса (ID)</label>
+                <input asp-for="CurrentCase.status_id" class="form-control" type="number" />
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <a asp-page="./Cases" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
